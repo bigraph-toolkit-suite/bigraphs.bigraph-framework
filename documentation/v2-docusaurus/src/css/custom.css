@@ -26,3 +26,44 @@
 html[data-theme='dark'] .docusaurus-highlight-code-line {
   background-color: rgba(0, 0, 0, 0.3);
 }
+
+.try-it-out {
+  background-color: #efefef;
+  padding-top: 2em;
+  padding-bottom: 1.8em;
+  margin-bottom: 2em;
+}
+
+.try-it-out__content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.try-it-out__section {
+  min-width: 0;
+}
+
+.try-it-out__section h2,
+.try-it-out__section h3 {
+  margin-bottom: 1rem;
+}
+
+.try-it-out__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.try-it-out__links li {
+  margin-bottom: 0.25rem;
+}
+
+@media screen and (max-width: 768px) {
+  .try-it-out__content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

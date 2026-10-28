@@ -11,25 +11,49 @@ import BigraphDependencyBlock from "../components/BigraphDependencyBlock";
 function TryItOut() {
     const {siteConfig} = useDocusaurusContext();
     return (
-        <div id={`try`}
-             className="text--center padding-horiz--md"
-             style={{paddingTop: '2em', backgroundColor: '#efefef', paddingBottom: '1.8em', marginBottom: '2em'}}>
-            <h2>Download & Use Bigraph Framework</h2>
-            <ul style={{listStyleType: "none"}}>
-                <li>The framework is available via the <a
-                    href={`https://central.sonatype.com/`}>Maven Central Repository</a>.
-                </li>
-                <li>Source code is available at <a href={`https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework`}>GitHub</a>.</li>
-            </ul>
-            <strong>Quickstart</strong>
-            <ul style={{listStyleType: "none"}}>
-                <li>(ZIP Archive) <a
-                    href={`https://www.bigraphs.org/software/bigraph-framework/download/Project-Skeleton-for-Bigraph-Framework.zip`}>Project Template (Maven/Gradle)</a></li>
-                <li>(GitHub) <a href={`https://github.com/bigraph-toolkit-suite/Project-Skeleton-for-Bigraph-Framework`}>Project Template (Maven/Gradle)</a></li>
-            </ul>
-            {/*<p>*/}
-            {/*    Latest Version: {bigraphFrameworkVersion}*/}
-            {/*</p>*/}
+        <div
+            id="try"
+            className="try-it-out text--center padding-horiz--md"
+        >
+            <div className="try-it-out__content">
+                <section className="try-it-out__section">
+                    <h2>Download &amp; Use Bigraph Framework</h2>
+
+                    <ul className="try-it-out__links">
+                        <li>
+                            The framework is available via the{' '}
+                            <a href="https://central.sonatype.com/">
+                                Maven Central Repository
+                            </a>.
+                        </li>
+                        <li>
+                            Source code is available at{' '}
+                            <a href="https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework">
+                                GitHub
+                            </a>.
+                        </li>
+                    </ul>
+                </section>
+
+                <section className="try-it-out__section">
+                    <h3>Quickstart</h3>
+
+                    <ul className="try-it-out__links">
+                        <li>
+                            (ZIP Archive){' '}
+                            <a href="https://www.bigraphs.org/software/bigraph-framework/download/Project-Skeleton-for-Bigraph-Framework.zip">
+                                Project Template (Maven/Gradle)
+                            </a>
+                        </li>
+                        <li>
+                            (GitHub){' '}
+                            <a href="https://github.com/bigraph-toolkit-suite/Project-Skeleton-for-Bigraph-Framework">
+                                Project Template (Maven/Gradle)
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </div>
         </div>
     );
 }
