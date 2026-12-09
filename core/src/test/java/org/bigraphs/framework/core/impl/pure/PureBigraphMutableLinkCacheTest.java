@@ -18,7 +18,6 @@ import static org.bigraphs.framework.core.factory.BigraphFactory.pureBuilder;
 import static org.bigraphs.framework.core.factory.BigraphFactory.pureSignatureBuilder;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.bigraphs.framework.core.impl.BigraphEntity;

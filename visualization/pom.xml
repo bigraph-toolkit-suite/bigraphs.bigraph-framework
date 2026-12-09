@@ -118,6 +118,11 @@
         </dependency>
         <!-- Test -->
         <dependency>
+            <groupId>org.bigraphs.testing</groupId>
+            <artifactId>bigraphs-testing</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
         </dependency>

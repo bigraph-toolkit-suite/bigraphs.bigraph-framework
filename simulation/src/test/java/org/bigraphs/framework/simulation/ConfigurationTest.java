@@ -19,8 +19,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.bigraphs.framework.simulation.modelchecking.ModelCheckingOptions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.SpringBootConfiguration;
-import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -41,11 +39,6 @@ class ConfigurationTest {
                     "model-checking.transition-options.maximum-transitions=1234",
                     "model-checking.export-options.print-canonical-state-label=false"
             );
-
-    @SpringBootConfiguration
-    @EnableAutoConfiguration(exclude = {
-            org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration.class
-    })
 
     @Configuration
     @EnableConfigurationProperties(ModelCheckingOptions.class)
