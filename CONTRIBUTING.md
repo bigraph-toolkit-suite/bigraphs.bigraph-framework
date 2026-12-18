@@ -8,9 +8,15 @@ Whether you're fixing bugs, improving documentation, or developing new features,
 
 ## Getting Started
 
+> Have an idea for a change or a new feature?
+
 Before contributing, please check out the following resources:
 - Refer to [📘 Development & Deployment Guide](etc/Development-and-Deployment.md) for information on setting up your development environment, building the project, and running tests.
 - Use the [🐞 Bug Reports & Feature Requests](https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework/issues) to report problems or suggest improvements. Be sure to search existing issues before submitting a new one.
+
+
+> For changes that go beyond minor corrections, please *open an issue* first or *write a mail* to describe your proposed changes.
+> This will allow us to discuss your ideas together and ensure that your contribution is in line with the aim of the project.
 
 ## Submitting Changes
 
@@ -21,7 +27,7 @@ To contribute code, submit a **GitHub Pull Request** to this repository with a c
 Make sure to:
 - Include relevant unit tests and/or examples.
 - Follow our coding conventions (see below).
-- Ensure each commit is atomic (one logical change per commit).
+- Try to make each commit "atomic" (one logical change per commit).
 - Provide a descriptive commit message:
 
 ```text
