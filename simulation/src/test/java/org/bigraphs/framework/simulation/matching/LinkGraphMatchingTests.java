@@ -80,9 +80,9 @@ public class LinkGraphMatchingTests implements org.bigraphs.testing.BigraphUnitT
 
         // Debug: Export Query and Data Bigraph
         toPNG(queryLinkGraph, "query", TARGET_DUMP_PATH);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(queryLinkGraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(queryLinkGraph, System.out);
         toPNG(dataLinkGraph, "dataLinkGraph", TARGET_DUMP_PATH);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(dataLinkGraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(dataLinkGraph, System.out);
 
         // Perform Hypergraph Matching
         SubHypergraphIsoSearch search = new SubHypergraphIsoSearch(queryLinkGraph, dataLinkGraph);

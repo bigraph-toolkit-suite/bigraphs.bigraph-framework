@@ -74,8 +74,8 @@ public class BigraphCompositionUnitTests {
         Linkings<DynamicSignature>.Closure x = pureLinkings(sig).closure("x");
         BigraphComposite<DynamicSignature> G = ops(K_x).merge(L_x);
         ops(x).compose(G);
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) G, System.out);
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) (ops(x).compose(G).getOuterBigraph()), System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) G, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) (ops(x).compose(G).getOuterBigraph()), System.out);
     }
 
     @Test
@@ -129,14 +129,14 @@ public class BigraphCompositionUnitTests {
         Linkings<DynamicSignature>.Identity identity = pureLinkings(createExampleSignature()).identity("eref");
 
         Bigraph<DynamicSignature> result = ops(bigraph).parallelProduct(identity).getOuterBigraph();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result, System.out);
 
 
         PureBigraphBuilder<DynamicSignature> b2 = pureBuilder(createExampleSignature());
         PureBigraph bigraph2 = b2.root().child("Computer").linkInner("eref").create();
         Linkings<DynamicSignature>.Substitution substitution = pureLinkings(createExampleSignature()).substitution("eref", "eref", "a");
         Bigraph<DynamicSignature> result2 = ops(bigraph2).parallelProduct(substitution).getOuterBigraph();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result2, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result2, System.out);
     }
 
     @Test
@@ -157,7 +157,7 @@ public class BigraphCompositionUnitTests {
 //        BigraphFileModelManagement.exportAsMetaModel(userBigraph, new FileOutputStream(userBigraph.getEMetaModelData().getName() + ".ecore"));
 //        BigraphFileModelManagement.loadBigraphMetaModel(userBigraph.getEMetaModelData().getName() + ".ecore");
         BigraphComposite<DynamicSignature> nesting = ops(bigraph).nesting(userBigraph);
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) nesting.getOuterBigraph(), System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) nesting.getOuterBigraph(), System.out);
     }
 
     @Test
@@ -177,12 +177,12 @@ public class BigraphCompositionUnitTests {
                 .top()
                 .create();
         System.out.println("-----------------------------------------");
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
         System.out.println("-----------------------------------------");
-        BigraphFileModelManagement.Store.exportAsInstanceModel(userBigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(userBigraph, System.out);
         PureBigraph nesting = ops(bigraph).nesting(userBigraph).getOuterBigraph();
 //        System.out.println("-----------------------------------------");
-        BigraphFileModelManagement.Store.exportAsInstanceModel(nesting, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(nesting, System.out);
         assertEquals(1, nesting.getRoots().size());
         assertEquals(4, nesting.getNodes().size());
         assertEquals(0, nesting.getSites().size());
@@ -202,16 +202,16 @@ public class BigraphCompositionUnitTests {
         builder.root().child("Computer", "x").child("Computer", "x");
 
         PureBigraph bigraph = builder.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
 
         // (id(1) | /("x"))
         builder2.createInner("x");
         builder2.root().site();
         PureBigraph left = builder2.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel(left, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(left, System.out);
 
         Bigraph<DynamicSignature> result = ops(left).compose(bigraph).getOuterBigraph();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result, System.out);
         assertNotNull(result);
         assertEquals(3, result.getAllPlaces().size());
         assertEquals(1, result.getEdges().size());
@@ -412,14 +412,14 @@ public class BigraphCompositionUnitTests {
         PureBigraph F = builderForF.create();
         PureBigraph G = builderForG.create();
         PureBigraph H = builderForH.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) F,
+        BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) F,
                 new FileOutputStream(TARGET_TEST_PATH + "F.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) G,
+        BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) G,
                 new FileOutputStream(TARGET_TEST_PATH + "G.xmi"));
 
         BigraphComposite<DynamicSignature> juxtapose = ops(F).parallelProduct(G);
         Bigraph<DynamicSignature> result = juxtapose.getOuterBigraph();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result,
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result,
                 new FileOutputStream(TARGET_TEST_PATH + "result.xmi"));
     }
 
@@ -504,11 +504,11 @@ public class BigraphCompositionUnitTests {
 
             ///x * User{x}
             Bigraph<DynamicSignature> outerBigraph3 = ops(placings.identity1()).juxtapose(c1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) outerBigraph3, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) outerBigraph3, System.out);
 
             DiscreteIon<DynamicSignature> discreteIon = pureDiscreteIon(mainSignature, "User", "x");
             Bigraph<DynamicSignature> result0 = ops(outerBigraph3).compose(discreteIon).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result0, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result0, System.out);
             assertEquals(0, result0.getOuterNames().size());
             assertEquals(0, result0.getInnerNames().size());
             assertEquals(3, result0.getAllPlaces().size());
@@ -518,7 +518,7 @@ public class BigraphCompositionUnitTests {
 
             // parallel product between linkings : shall not create root
             Bigraph<DynamicSignature> composed1 = ops(c1).parallelProduct(s1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) composed1, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) composed1, System.out);
             assertEquals(1, composed1.getOuterNames().size());
             assertEquals(2, composed1.getInnerNames().size());
             assertEquals(0, composed1.getAllPlaces().size());
@@ -527,7 +527,7 @@ public class BigraphCompositionUnitTests {
 
             // parallel product between linkings: shall not create root
             Bigraph<DynamicSignature> composed2 = ops(c1).parallelProductOf(c1, s1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) composed2, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) composed2, System.out);
             assertEquals(1, composed2.getOuterNames().size());
             assertEquals(2, composed2.getInnerNames().size());
             assertEquals(0, composed2.getAllPlaces().size());
@@ -536,7 +536,7 @@ public class BigraphCompositionUnitTests {
 
             // merge product between linkings
             Bigraph<DynamicSignature> merged = ops(c1).merge(s1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) merged, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) merged, System.out);
             assertEquals(1, merged.getOuterNames().size());
             assertEquals(2, merged.getInnerNames().size());
             assertEquals(1, merged.getAllPlaces().size());
@@ -544,7 +544,7 @@ public class BigraphCompositionUnitTests {
 
             // mutliple merges
             Bigraph<DynamicSignature> merged2 = ops(c1).merge(c1).merge(c1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) merged2, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) merged2, System.out);
             assertEquals(0, merged2.getOuterNames().size());
             assertEquals(1, merged2.getInnerNames().size());
             assertEquals(1, merged2.getAllPlaces().size());
@@ -552,7 +552,7 @@ public class BigraphCompositionUnitTests {
 
             // merge product of two different linkings
             Bigraph<DynamicSignature> merged3 = ops(c1).merge(c1).merge(c2).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) merged3, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) merged3, System.out);
             assertEquals(0, merged3.getOuterNames().size());
             assertEquals(2, merged3.getInnerNames().size());
             assertEquals(1, merged3.getAllPlaces().size());
@@ -560,7 +560,7 @@ public class BigraphCompositionUnitTests {
 
             // (/x || (/x | /a))
             Bigraph<DynamicSignature> result = ops(c1).parallelProduct(ops(c1).merge(c2)).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result, System.out);
             assertEquals(0, result.getOuterNames().size());
             assertEquals(2, result.getInnerNames().size());
             assertEquals(1, result.getAllPlaces().size());
@@ -571,7 +571,7 @@ public class BigraphCompositionUnitTests {
             // 1 * (/x || /y): <0,{}> and <0,{}> works
             Placings<DynamicSignature>.Barren barren = placings.barren();
             Bigraph<DynamicSignature> result2 = ops(barren).compose(ops(c1).parallelProduct(y)).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) result2, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) result2, System.out);
             assertEquals(0, result2.getOuterNames().size());
             assertEquals(2, result2.getInnerNames().size());
             assertEquals(1, result2.getAllPlaces().size());
@@ -600,7 +600,7 @@ public class BigraphCompositionUnitTests {
             assertEquals(0, outerBigraph.getNodes().size());
             assertEquals(1, outerBigraph.getSites().size());
             Bigraph<DynamicSignature> outerBigraph1 = ops(outerBigraph).compose(ionC).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) outerBigraph1, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) outerBigraph1, System.out);
             assertEquals(1, outerBigraph1.getOuterNames().size());
             assertEquals(0, outerBigraph1.getEdges().size());
             assertEquals(0, outerBigraph1.getInnerNames().size());
@@ -613,7 +613,7 @@ public class BigraphCompositionUnitTests {
             Linkings<DynamicSignature>.Substitution sigma_y = linkings.substitution(StringTypedName.of("y"), StringTypedName.of("y"));
             Bigraph<DynamicSignature> outerBigraph2 = ops(placings.identity1()).parallelProduct(c1).parallelProduct(sigma_y).getOuterBigraph();
             Bigraph<DynamicSignature> composed3 = ops(outerBigraph2).compose(ionC).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) composed3, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) composed3, System.out);
             assertEquals(1, composed3.getOuterNames().size());
             assertEquals("y", composed3.getOuterNames().iterator().next().getName());
             assertEquals(1, composed3.getEdges().size());
@@ -635,7 +635,7 @@ public class BigraphCompositionUnitTests {
 
         assertAll(() -> {
             Bigraph<DynamicSignature> outerBigraph = ops(K_xyz).nesting(L_yz).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) outerBigraph, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) outerBigraph, System.out);
         });
     }
 
@@ -650,7 +650,7 @@ public class BigraphCompositionUnitTests {
             Linkings<DynamicSignature>.Closure xyz = linkings.closure(
                     Sets.mutable.of(StringTypedName.of("a"), StringTypedName.of("x"), StringTypedName.of("y"))
             );
-            BigraphFileModelManagement.Store.exportAsInstanceModel(xyz, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel(xyz, System.out);
             assertEquals(3, xyz.getInnerNames().size());
             assertEquals(0, xyz.getOuterNames().size());
 
@@ -669,17 +669,17 @@ public class BigraphCompositionUnitTests {
 //            BigraphFileModelManagement.exportAsInstanceModel(x, System.out);
             Placings.Identity1 id = purePlacings(exampleSignature).identity1();
             System.out.println("Discrete Ion:");
-            BigraphFileModelManagement.Store.exportAsInstanceModel(discreteIon, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel(discreteIon, System.out);
             BigraphComposite<DynamicSignature> compose = ops(ops(x).juxtapose(id).getOuterBigraph()).compose(discreteIon);
             assertEquals(0, compose.getOuterBigraph().getInnerNames().size());
             assertEquals(0, compose.getOuterBigraph().getOuterNames().size());
             System.out.println("Composition of Closure /x and Discrete Ion:");
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) compose.getOuterBigraph(), System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) compose.getOuterBigraph(), System.out);
 //            BigraphComposite<DefaultDynamicSignature> compose = ops(x).compose(discreteIon);
 //            factory.asBigraphOperator(x).compose(discreteIon)
             Bigraph<DynamicSignature> xyzWithPGIdentity = ops(id).parallelProduct(xyz).getOuterBigraph();
             System.out.println("xyzWithPGIdentity: ");
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) xyzWithPGIdentity, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) xyzWithPGIdentity, System.out);
 //            Bigraph<DefaultDynamicSignature> nesting = factory.asBigraphOperator(xyzWithPGIdentity).nesting(discreteIon).getOuterBigraph();
 //            BigraphFileModelManagement.exportAsInstanceModel((EcoreBigraph) nesting, System.out);
 //            assertEquals(2, nesting.getInnerNames().size());

@@ -30,7 +30,7 @@ Refer to [Bigraph Ecore Metamodel](https://github.com/bigraph-toolkit-suite/bigr
 ## Bigraphical Metamodel
 
 To only store the meta-model of a concrete bigraph (i.e., an abstract bigraph over a signature, also called *meta model
-over a signature*), we call the method `BigraphFileModelManagement.Store.exportAsMetaModel()`.
+over a signature*), we call the method `BigraphFileModelManagement.Store.asMetaModel()`.
 Several overloaded methods exist that support, for example, also input streams.
 
 ### Storing a metamodel to the filesystem
@@ -40,7 +40,7 @@ For demonstration, we create a simple signature and afterward a bigraph
 <CodeBlock className="language-java">{storing_a_metamodel_to_the_filesystem_0}</CodeBlock>
 
 As shown above, the metamodel data must be passed to a special method available from `org.bigraphs.framework.core.factory.BigraphFactory`.
-The method `exportAsMetaModel(EcoreBigraph, OutputStream)` is used then to output the Ecore representation to the filesystem.
+The method `asMetaModel(EcoreBigraph, OutputStream)` is used then to output the Ecore representation to the filesystem.
 
 ### Loading a metamodel from the filesystem
 
@@ -91,13 +91,13 @@ To store an instance model (i.e., a concrete bigraph over a signature):
 ```java
 // create some bigraph via the builder
 PureBigraph bigraph=...;
-BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph,new FileOutputStream("instance-model.xmi"));
+BigraphFileModelManagement.Store.asInstanceModel(bigraph,new FileOutputStream("instance-model.xmi"));
 ```
 
 To change the namespace location of the corresponding metamodel, you can provide this information as follows:
 
 ```java
-BigraphFileModelManagement.Store.exportAsInstanceModel(
+BigraphFileModelManagement.Store.asInstanceModel(
         bigraph, // the bigraph to export
         new FileOutputStream("instance.xmi"), // the file location
         "./path/to/meta-model.ecore" // the new namespace location of its metamodel
@@ -107,7 +107,7 @@ BigraphFileModelManagement.Store.exportAsInstanceModel(
 Signatures are also supported for export:
 
 ```java
-exportAsInstanceModel(EcoreSignature signature, OutputStream outputStream)
+asInstanceModel(EcoreSignature signature, OutputStream outputStream)
 ```
 
 ### Loading an instance model from the filesystem

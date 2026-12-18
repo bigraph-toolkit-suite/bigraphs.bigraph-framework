@@ -45,7 +45,7 @@ public class NodeAttributeUnitTest {
         Map<String, Object> attributes = v2.getAttributes();
         attributes.put("data", 1309);
         v2.setAttributes(attributes);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
     }
 
     @Test

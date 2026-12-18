@@ -23,14 +23,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import org.bigraphs.framework.core.impl.pure.PureBigraph;
 import org.bigraphs.framework.core.utils.emf.EMFUtils;
 import org.bigraphs.model.bigraphBaseModel.BigraphBaseModelFactory;
 import org.bigraphs.model.bigraphBaseModel.BigraphBaseModelPackage;
-import org.eclipse.collections.api.factory.Maps;
-import org.eclipse.collections.api.map.MutableMap;
 import org.eclipse.emf.common.util.Diagnostic;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.common.util.URI;
@@ -68,17 +64,8 @@ public class BigraphFileModelManagement {
 
     public static class Load {
 
-        /**
-         * Loads the internal metamodel of the base bigraphical signature that is declared in the bigraphMetaModel dependency.
-         *
-         * @return the base signature metamodel as {@link EPackage}
-         * @throws IOException if the model could not be loaded from the bigraphMetaModel dependency
-         */
-        public static EPackage internalSignatureMetaMetaModel() throws IOException {
-            ResourceSet resourceSet = initResourceSet(null);
-            enableExtendedMetadata(resourceSet);
-
-            URL resource1 = EMFUtils.class.getResource(SIGNATURE_BASE_MODEL);
+        private static EPackage getEPackage(ResourceSet resourceSet, String signatureBaseModel) throws IOException {
+            URL resource1 = EMFUtils.class.getResource(signatureBaseModel);
             URI uri = URI.createURI(Objects.requireNonNull(resource1).toString());
 
             Resource resource = resourceSet.createResource(uri);
@@ -89,6 +76,18 @@ public class BigraphFileModelManagement {
         }
 
         /**
+         * Loads the internal metamodel of the base bigraphical signature that is declared in the bigraphMetaModel dependency.
+         *
+         * @return the base signature metamodel as {@link EPackage}
+         * @throws IOException if the model could not be loaded from the bigraphMetaModel dependency
+         */
+        public static EPackage internalSignatureMetaMetaModel() throws IOException {
+            ResourceSet resourceSet = initResourceSet(null);
+            enableExtendedMetadata(resourceSet);
+            return getEPackage(resourceSet, SIGNATURE_BASE_MODEL);
+        }
+
+        /**
          * Loads the internal metamodel of a base bigraph that is declared in the bigraphMetaModel dependency.
          *
          * @return the base bigraph metamodel as {@link EPackage}
@@ -96,17 +95,7 @@ public class BigraphFileModelManagement {
          */
         public static EPackage internalBigraphMetaMetaModel() throws IOException {
             ResourceSet resourceSet = initResourceSet(BigraphBaseModelPackage.eINSTANCE);
-
-            URL resource1 = EMFUtils.class.getResource(BIGRAPH_BASE_MODEL);
-            URI uri = URI.createURI(resource1.toString());
-
-            // https://wiki.eclipse.org/EMF/FAQ#How_do_I_make_my_EMF_standalone_application_Eclipse-aware.3F
-            // resourceSet.getURIConverter().getURIMap().putAll(EcorePlugin.computePlatformURIMap(false));
-            Resource resource = resourceSet.createResource(uri);
-            resource.load(Collections.EMPTY_MAP);
-            EPackage ePackage = (EPackage) resource.getContents().get(0);
-            validateModel(ePackage);
-            return ePackage;
+            return getEPackage(resourceSet, BigraphMetaModelConstants.BIGRAPH_BASE_MODEL);
         }
 
         public static EPackage signatureMetaModel(String metaModelFilename) throws IOException {
@@ -261,48 +250,42 @@ public class BigraphFileModelManagement {
         /**
          * Exports the Ecore-based instance model of a bigraph.
          */
-        public static void exportAsInstanceModel(EcoreBigraph bigraph, OutputStream outputStream) throws IOException {
-            MutableMap<Object, Object> of = Maps.mutable.of();
-            if (bigraph instanceof PureBigraph) {
-                ((PureBigraph) bigraph).getNodes().forEach(x -> {
-                    //TODO only remove java object attributes
-                    of.put(x, x.getAttributes());
-                    x.setAttributes(Map.of());
-                });
-            }
-            EMFUtils.writeDynamicInstanceModel(bigraph.getMetaModel(), Collections.singleton(bigraph.getInstanceModel()), outputStream, null);
-            if (bigraph instanceof PureBigraph) {
-                ((PureBigraph) bigraph).getNodes().forEach(x -> {
-                    x.setAttributes((Map<String, Object>) of.get(x));
-                });
-            }
+        public static void asInstanceModel(EcoreBigraph bigraph, OutputStream outputStream) throws IOException {
+            Objects.requireNonNull(bigraph, "bigraph must not be null");
+            Objects.requireNonNull(outputStream, "outputStream must not be null");
+
+            EMFUtils.writeDynamicInstanceModel(
+                    bigraph.getMetaModel(),
+                    Collections.singleton(bigraph.getInstanceModel()),
+                    outputStream,
+                    null
+            );
         }
 
-        public static void exportAsInstanceModel(EcoreBigraph bigraph, OutputStream outputStream, String newNamespaceLocation) throws IOException {
-            MutableMap<Object, Object> of = Maps.mutable.of();
-            if (bigraph instanceof PureBigraph) {
-                ((PureBigraph) bigraph).getNodes().forEach(x -> {
-                    //TODO only remove java object attributes
-                    of.put(x, x.getAttributes());
-                    x.setAttributes(Map.of());
-                });
-            }
-            EMFUtils.writeDynamicInstanceModel(bigraph.getMetaModel(), Collections.singleton(bigraph.getInstanceModel()), outputStream, newNamespaceLocation);
-            if (bigraph instanceof PureBigraph) {
-                ((PureBigraph) bigraph).getNodes().forEach(x -> {
-                    x.setAttributes((Map<String, Object>) of.get(x));
-                });
-            }
+        public static void asInstanceModel(
+                EcoreBigraph bigraph,
+                OutputStream outputStream,
+                String newNamespaceLocation
+        ) throws IOException {
+            Objects.requireNonNull(bigraph, "bigraph must not be null");
+            Objects.requireNonNull(outputStream, "outputStream must not be null");
+
+            EMFUtils.writeDynamicInstanceModel(
+                    bigraph.getMetaModel(),
+                    Collections.singleton(bigraph.getInstanceModel()),
+                    outputStream,
+                    newNamespaceLocation
+            );
         }
 
         /**
          * Exports the Ecore-based instance model of a signature.
          */
-        public static void exportAsInstanceModel(EcoreSignature signature, OutputStream outputStream) throws IOException {
+        public static void asInstanceModel(EcoreSignature signature, OutputStream outputStream) throws IOException {
             EMFUtils.writeDynamicInstanceModel(signature.getMetaModel(), Collections.singleton(signature.getInstanceModel()), outputStream, null);
         }
 
-        public static void exportAsInstanceModel(EcoreSignature signature, OutputStream outputStream, String newNamespaceLocation) throws IOException {
+        public static void asInstanceModel(EcoreSignature signature, OutputStream outputStream, String newNamespaceLocation) throws IOException {
             EMFUtils.writeDynamicInstanceModel(signature.getMetaModel(), Collections.singleton(signature.getInstanceModel()), outputStream, newNamespaceLocation);
         }
 
@@ -314,7 +297,7 @@ public class BigraphFileModelManagement {
          * @param outputStream the output stream, e.g., {@link FileOutputStream}
          * @see EcoreBigraph#getEMetaModelData()
          */
-        public static void exportAsMetaModel(EcoreBigraph bigraph, OutputStream outputStream) throws IOException {
+        public static void asMetaModel(EcoreBigraph bigraph, OutputStream outputStream) throws IOException {
             EMFUtils.writeDynamicMetaModel(bigraph.getMetaModel(), DEFAULT_ENCODING, outputStream);
         }
 
@@ -325,7 +308,7 @@ public class BigraphFileModelManagement {
          * @param bigraph the bigraph's metamodel to export
          * @param folder  the folder where the metamodel should be stored
          */
-        public static void exportAsMetaModel(EcoreBigraph bigraph, Path folder) throws IOException {
+        public static void asMetaModel(EcoreBigraph bigraph, Path folder) throws IOException {
             String s = Paths.get(folder.toAbsolutePath().toString(), bigraph.getEMetaModelData().getName() + ".ecore").toAbsolutePath().toString();
             EMFUtils.writeDynamicMetaModel(bigraph.getMetaModel(), DEFAULT_ENCODING, new FileOutputStream(s));
         }
@@ -334,12 +317,10 @@ public class BigraphFileModelManagement {
          * Exports the Ecore-based metamodel of a signature
          * The filename must match the name of the EPackage.
          */
-        public static void exportAsMetaModel(EcoreSignature signature, OutputStream outputStream) throws IOException {
+        public static void asMetaModel(EcoreSignature signature, OutputStream outputStream) throws IOException {
             EMFUtils.writeDynamicMetaModel(signature.getMetaModel(), DEFAULT_ENCODING, outputStream);
         }
     }
-
-    //    }
 
     public static void validateModel(EObject eObject) {
         if (VALIDATE) {

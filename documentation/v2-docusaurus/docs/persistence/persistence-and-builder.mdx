@@ -4,18 +4,20 @@ title: Introductory Example
 sidebar_position: 1
 ---
 
-The framework itself provides simple means for storing and loading bigraphical metamodels and instance models using the
-capabilities of [Eclipse EMF](https://www.eclipse.org/modeling/emf/).
+The framework provides facilities for storing and loading bigraphical metamodels and instance models using the capabilities of [Eclipse EMF](https://www.eclipse.org/modeling/emf/).
 
-Therefore, the utility class `org.bigraphs.framework.core.BigraphFileModelManagement` within the `bigraph-core`
-module comprises methods for persisting bigraphical models to the filesystem.
-Basically, `BigraphFileModelManagement` is a simple file-based model
-management utility class that serializes (deserializes) to (from) XMI and Ecore:
-- Serializes/Exports Ecore-based bigraph and signature model objects (`EObject` and `EPackage`) to `*.xmi` and `*.ecore`, respectively.
-- Deserializes/Imports Ecore files (`*.xmi` and `*.ecore`) to Ecore-based bigraph and signature model objects (`EObject` and `EPackage`)
+The utility class `org.bigraphs.framework.core.BigraphFileModelManagement`, provided by the `bigraph-core` module, supports serialization and deserialization of bigraphical models in XMI and Ecore formats.
 
-Both operations are provided by the inner classes `Load` and `Store` of `org.bigraphs.framework.core.BigraphFileModelManagement`
-to easily distinguish and use them.
+:::tip
+These operations are not restricted to files: the store methods accept output streams, and the load methods also support input streams for instance models.
+This makes it possible to write a model to a file, print it to the console output, or temporarily keep the serialized representation in memory.
+:::
+
+The inner classes `Load` and `Store` of `BigraphFileModelManagement` separate import and export operations:
+
+- `Store.asInstanceModel(...)` serializes Ecore-based bigraph and signature instance models to XMI.
+- `Store.asMetaModel(...)` serializes bigraph and signature metamodels to Ecore.
+- `Load` provides methods for loading metamodels and instance models from files or streams, as supported by each overloaded method.
 
 :::info XML Metadata Interchange
 XMI provides an XML representation for Ecore constructs.
@@ -30,6 +32,7 @@ For a more sophisticated persistence solution, we refer the reader to [Eclipse C
 [This example](https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework/blob/main/core/src/test/java/org/bigraphs/framework/core/StorageUnitTest.java) shows how to store a bigraph and its signature to the filesystem, and how to load them again.
 
 First, we create a signature and a bigraph for testing:
+
 ```java
 import org.bigraphs.framework.core.impl.signature.DynamicSignature;
 
@@ -63,12 +66,16 @@ public void save_and_load_signature_model() throws IOException {
     // (0) Create Sample Signature
     DynamicSignature sigOriginal = sig();
 
-    // (1) Store Signature on Filesystem
+    // (1) Store Signature
     // Console output
-    BigraphFileModelManagement.Store.exportAsInstanceModel(sigOriginal, System.out);
+    BigraphFileModelManagement.Store.asInstanceModel(sigOriginal, System.out);
+
     // File output
-    BigraphFileModelManagement.Store.exportAsInstanceModel(sigOriginal, new FileOutputStream("sigModel.xmi"));
-    BigraphFileModelManagement.Store.exportAsMetaModel(sigOriginal, new FileOutputStream("sigMetaModel.ecore"));
+    try (FileOutputStream instanceOutput = new FileOutputStream("sigModel.xmi");
+         FileOutputStream metamodelOutput = new FileOutputStream("sigMetaModel.ecore")) {
+        BigraphFileModelManagement.Store.asInstanceModel(sigOriginal, instanceOutput);
+        BigraphFileModelManagement.Store.asMetaModel(sigOriginal, metamodelOutput);
+    }
 
     // (2) Load Signature From Filesystem
     List<EObject> eObjectsSig = BigraphFileModelManagement.Load.signatureInstanceModel(
@@ -90,33 +97,72 @@ public void save_and_load_bigraph_model() throws IOException {
     // (0) Create Sample Bigraph
     PureBigraph bigOriginal = big();
 
-    // (1) Store Bigraph MetaModel on Filesystem
-    BigraphFileModelManagement.Store.exportAsMetaModel(bigOriginal, new FileOutputStream("bigraphMetaModel.ecore"));
+    // (1) Store Bigraph Metamodel and Instance Model
+    try (FileOutputStream metamodelOutput = new FileOutputStream("bigraphMetaModel.ecore");
+         FileOutputStream instanceOutput = new FileOutputStream("model.xmi")) {
+        BigraphFileModelManagement.Store.asMetaModel(bigOriginal, metamodelOutput);
+        BigraphFileModelManagement.Store.asInstanceModel(bigOriginal, instanceOutput);
+    }
 
-    // (2) Store the concrete Bigraph Instance Model on Filesystem
-    BigraphFileModelManagement.Store.exportAsInstanceModel(bigOriginal, new FileOutputStream("model.xmi"));
-
-    // (3) Load the Bigraph MetaModel from the file system
+    // (2) Load the Bigraph Metamodel from the filesystem
     EPackage ePackage = BigraphFileModelManagement.Load.bigraphMetaModel("bigraphMetaModel.ecore", false);
 
-    // (3) Or, re-create it like this, since the signature is loaded:
+    // Alternatively, re-create it since the signature is loaded:
     // EPackage ePackage = createOrGetBigraphMetaModel(sig());
 
-    // (4) Initialize the EMF EPackage registry with the bigraphMetaModel
+    // (3) Initialize the EMF EPackage registry with the bigraph metamodel
     EPackage.Registry.INSTANCE.put(ePackage.getNsURI(), ePackage);
 
-    // (5) Load the instance model (do not provide the bigraphMetaModel)
-    List<EObject> eObjects = BigraphFileModelManagement.Load.bigraphInstanceModel(
-            "model.xmi"
-    );
+    // (4) Load the instance model (do not provide the bigraph metamodel)
+    List<EObject> eObjects = BigraphFileModelManagement.Load.bigraphInstanceModel("model.xmi");
 
-    // (6) Bigraph instance model loaded
+    // (5) Convert the loaded EMF instance model back into a PureBigraph
     PureBigraph bigraphLoaded = BigraphUtil.toBigraph(ePackage, eObjects.getFirst(), sig());
 
-    // (7) Compare the original and the loaded bigraphLoaded
+    // (6) Compare the original and the loaded bigraph
     bigOriginal.getNodes().forEach(System.out::println);
     bigraphLoaded.getNodes().forEach(System.out::println);
 }
 ```
 
+### Exporting and Loading an In-Memory Bigraph
 
+A bigraph can be serialized to an in-memory byte array and loaded again without writing a temporary file.
+
+This is useful when the XMI representation is needed only temporarily, such as within a transformation pipeline.
+
+```java
+public void bigraph_in_memory() throws IOException {
+    PureBigraph original = big();
+
+    // (1) Serialize the instance model into memory
+    ByteArrayOutputStream output = new ByteArrayOutputStream();
+    BigraphFileModelManagement.Store.asInstanceModel(original, output);
+    byte[] xmiBytes = output.toByteArray();
+
+    // (2) Load the serialized XMI from memory
+    List<EObject> loadedContents = BigraphFileModelManagement.Load.bigraphInstanceModel(
+            original.getMetaModel(),
+            new ByteArrayInputStream(xmiBytes)
+    );
+
+    // (3) Convert loadedContents into a PureBigraph
+    PureBigraph loaded = BigraphUtil.toBigraph(
+            original.getMetaModel(),
+            loadedContents.getFirst(),
+            sig()
+    );
+    original.getNodes().forEach(System.out::println);
+    loaded.getNodes().forEach(System.out::println);
+}
+```
+
+### Exporting Bigraph Models to Standard Output
+
+
+To inspect the serialized XMI directly, you can print the bigraph models to the console by writing to standard output:
+
+```java
+BigraphFileModelManagement.Store.asInstanceModel(original, System.out);
+BigraphFileModelManagement.Store.asMetaModel(original, System.out);
+```

@@ -210,8 +210,8 @@ public class BigraphSignatureUnitTest {
         assert cntRoom == 2;
         assert cntAtomics == 2;
 
-        BigraphFileModelManagement.Store.exportAsMetaModel(signature, System.out);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(signature, System.out);
+        BigraphFileModelManagement.Store.asMetaModel(signature, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(signature, System.out);
     }
 
     @Test
@@ -287,7 +287,7 @@ public class BigraphSignatureUnitTest {
         assert signature.getPlaceKindMap().size() != 0;
         assert dynSignatureRecreated.getPlaceKindMap().equals(signature.getPlaceKindMap());
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(dynSignatureRecreated, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(dynSignatureRecreated, System.out);
 
     }
 
@@ -301,8 +301,8 @@ public class BigraphSignatureUnitTest {
         defaultBuilder.newControl("Printer", 13).status(ControlStatus.ATOMIC).assign();
         DynamicSignature defaultSignature = defaultBuilder.create();
 
-        BigraphFileModelManagement.Store.exportAsMetaModel(defaultSignature, System.out);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(defaultSignature, System.out);
+        BigraphFileModelManagement.Store.asMetaModel(defaultSignature, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(defaultSignature, System.out);
 
         EPackage packageObject = defaultSignature.getMetaModel();
         EObject instanceObject = defaultSignature.getInstanceModel();
@@ -341,8 +341,8 @@ public class BigraphSignatureUnitTest {
         DynamicSignature dynamicSignature = dynamicBuilder.create();
 
 
-        BigraphFileModelManagement.Store.exportAsMetaModel(dynamicSignature, System.out);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(dynamicSignature, System.out);
+        BigraphFileModelManagement.Store.asMetaModel(dynamicSignature, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(dynamicSignature, System.out);
 
         EPackage packageObject = dynamicSignature.getMetaModel();
         EObject instanceObject = dynamicSignature.getInstanceModel();

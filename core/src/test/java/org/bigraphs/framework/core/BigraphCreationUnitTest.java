@@ -76,9 +76,9 @@ public class BigraphCreationUnitTest {
         DiscreteIon<DynamicSignature> L_x = pureDiscreteIon(sig, "L", "x");
         Linkings<DynamicSignature>.Closure x = pureLinkings(sig).closure("x");
         BigraphComposite<DynamicSignature> G = ops(x).compose(ops(K_x).merge(L_x));
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) bigraph, System.out);
         System.out.println("----");
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) G.getOuterBigraph(), System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) G.getOuterBigraph(), System.out);
     }
 
     @Test
@@ -116,7 +116,7 @@ public class BigraphCreationUnitTest {
         builder.reset();
         PureBigraph bigraph = new PureBigraph(meta);
         Assertions.assertDoesNotThrow(() -> {
-            BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
         });
         List<BigraphEntity.Port> ports = bigraph.getPorts(newNode);
         System.out.println(ports.size());
@@ -186,7 +186,7 @@ public class BigraphCreationUnitTest {
                 .child("User").linkOuter(y1).up()
                 .child("D").linkInner(x1);
         PureBigraph bigraph1 = builder.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph1, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph1, System.out);
 
         bigraph1.getAllLinks().forEach(l -> {
             List<BigraphEntity<?>> pointsFromLink = bigraph1.getPointsFromLink(l);
@@ -218,7 +218,7 @@ public class BigraphCreationUnitTest {
         builder.closeInner(tmp);
         PureBigraph bigraph = builder.create();
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
         assertEquals(1, bigraph.getRoots().size());
         assertEquals(2, bigraph.getNodes().size());
         assertEquals(0, bigraph.getPortCount(bigraph.getNodes().get(0)));
@@ -242,7 +242,7 @@ public class BigraphCreationUnitTest {
         builder.closeInner(tmp);
         bigraph = builder.create();
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
         assertEquals(1, bigraph.getRoots().size());
         assertEquals(2, bigraph.getNodes().size());
         assertEquals(1, bigraph.getPortCount(bigraph.getNodes().get(0)));
@@ -265,7 +265,7 @@ public class BigraphCreationUnitTest {
         builder.addInnerTo(x1, x2);
         builder.closeInner(x1);
         bigraph = builder.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
     }
 
     @Test

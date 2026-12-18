@@ -82,10 +82,10 @@ public class BigraphFileModelManagementUnitTests {
                 .create();
         System.out.println(sig.getMetaModel().getName());
 
-        BigraphFileModelManagement.Store.exportAsMetaModel(sig, new FileOutputStream(metaFilenameSig));
+        BigraphFileModelManagement.Store.asMetaModel(sig, new FileOutputStream(metaFilenameSig));
         EPackage ePackageSigLoaded = BigraphFileModelManagement.Load.signatureMetaModel(metaFilenameSig);
         assertNotNull(ePackageSigLoaded);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(sig, new FileOutputStream(instanceFilenameSig));
+        BigraphFileModelManagement.Store.asInstanceModel(sig, new FileOutputStream(instanceFilenameSig));
         assertThrows(Resource.IOWrappedException.class, () -> {
             System.out.println("Class 'A' is not found or is abstract");
             BigraphFileModelManagement.Load.signatureInstanceModel(instanceFilenameSig);
@@ -107,8 +107,8 @@ public class BigraphFileModelManagementUnitTests {
         System.out.println(bigraph.getInstanceModel());
         System.out.println(bigraph.getMetaModel().getNsURI());
         System.out.println(bigraph.getMetaModel().getNsPrefix());
-        BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, new FileOutputStream(metaFilename));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, new FileOutputStream(instanceFilename), baseName + ".ecore");
+        BigraphFileModelManagement.Store.asMetaModel(bigraph, new FileOutputStream(metaFilename));
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, new FileOutputStream(instanceFilename), baseName + ".ecore");
 
         EPackage ePackage = BigraphFileModelManagement.Load.bigraphMetaModel(metaFilename, false);
         List<EObject> eObjects = BigraphFileModelManagement.Load.bigraphInstanceModel(metaFilename, instanceFilename);
@@ -122,9 +122,9 @@ public class BigraphFileModelManagementUnitTests {
         System.out.println(eObjectsReturn.getFirst().eClass().getEPackage().getNsPrefix());
 
         PureBigraph bigraph1 = BigraphUtil.toBigraph(ePackage, eObjectsReturn.getFirst(), sigLoaded);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph1, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph1, System.out);
         Bigraph<DynamicSignature> out = ops(bigraph1).juxtapose(bigraph1).getOuterBigraph();
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) out, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) out, System.out);
     }
 
     @Test
@@ -166,9 +166,9 @@ public class BigraphFileModelManagementUnitTests {
         assertAll(() -> {
             PureBigraph bigraph = (PureBigraph) createSampleBigraph();
 
-            BigraphFileModelManagement.Store.exportAsMetaModel(bigraph,
+            BigraphFileModelManagement.Store.asMetaModel(bigraph,
                     new FileOutputStream(TARGET_TEST_PATH + "test_meta-model.ecore"));
-            BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph,
+            BigraphFileModelManagement.Store.asInstanceModel(bigraph,
                     new FileOutputStream(TARGET_TEST_PATH + "test_instance-model.xmi"));
         });
     }
@@ -231,16 +231,16 @@ public class BigraphFileModelManagementUnitTests {
             PureBigraph F = builderForF.create();
             PureBigraph G = builderForG.create();
 
-            BigraphFileModelManagement.Store.exportAsInstanceModel(F, new FileOutputStream(TARGET_TEST_PATH + "f.xmi"));
+            BigraphFileModelManagement.Store.asInstanceModel(F, new FileOutputStream(TARGET_TEST_PATH + "f.xmi"));
             BigraphComposite<DynamicSignature> compositor = ops(G);
             BigraphComposite<DynamicSignature> composedBigraph = compositor.compose(F);
-            BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) composedBigraph.getOuterBigraph(),
+            BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) composedBigraph.getOuterBigraph(),
                     new FileOutputStream(TARGET_TEST_PATH + "composetest.xmi"));
-            BigraphFileModelManagement.Store.exportAsMetaModel((PureBigraph) composedBigraph.getOuterBigraph(),
+            BigraphFileModelManagement.Store.asMetaModel((PureBigraph) composedBigraph.getOuterBigraph(),
                     new FileOutputStream(TARGET_TEST_PATH + "composetest.ecore"));
 
             BigraphComposite<DynamicSignature> juxtapose = compositor.juxtapose(F);
-            BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) juxtapose.getOuterBigraph(),
+            BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) juxtapose.getOuterBigraph(),
                     new FileOutputStream(TARGET_TEST_PATH + "juxtatest.xmi"));
 
         });
@@ -269,9 +269,9 @@ public class BigraphFileModelManagementUnitTests {
 
         PureBigraph F = builderForF.create();
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(F,
+        BigraphFileModelManagement.Store.asInstanceModel(F,
                 new FileOutputStream(TARGET_TEST_EXPORT_PATH + "test-1.xmi"), "test-1.ecore");
-        BigraphFileModelManagement.Store.exportAsMetaModel(F,
+        BigraphFileModelManagement.Store.asMetaModel(F,
                 new FileOutputStream(TARGET_TEST_EXPORT_PATH + "test-1.ecore"));
     }
 
@@ -296,20 +296,20 @@ public class BigraphFileModelManagementUnitTests {
             BigraphEntity.InnerName zInner = builderForG.createInner("z");
             builderForG.root().child(signature.getControlByName("User")).linkInner(zInner);
             PureBigraph simpleBigraph = builderForG.create();
-            BigraphFileModelManagement.Store.exportAsInstanceModel(
+            BigraphFileModelManagement.Store.asInstanceModel(
                     simpleBigraph,
                     new FileOutputStream(TARGET_TEST_PATH + "compose_test_2a.xmi")
             );
             Linkings<DynamicSignature>.Substitution substitution = linkings.substitution(StringTypedName.of("z"), StringTypedName.of("y"));
             BigraphComposite<DynamicSignature> compose = ops(simpleBigraph);
             BigraphComposite<DynamicSignature> compose1 = compose.compose(substitution);
-            BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) compose1.getOuterBigraph(),
+            BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) compose1.getOuterBigraph(),
                     new FileOutputStream(TARGET_TEST_PATH + "compose_test_2b.xmi"));
 
             Linkings<DynamicSignature>.Substitution a1 = linkings.substitution(StringTypedName.of("a"), StringTypedName.of("b"), StringTypedName.of("c"));
             Linkings<DynamicSignature>.Substitution a2 = linkings.substitution(StringTypedName.of("x"), StringTypedName.of("a"));
             Bigraph<DynamicSignature> a3 = ops(a2).compose(a1).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) a3,
+            BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) a3,
                     new FileOutputStream(TARGET_TEST_PATH + "compose_test_3.xmi"));
 
         } catch (LinkTypeNotExistsException | IOException | IncompatibleSignatureException | IncompatibleInterfaceException | InvalidConnectionException | ControlIsAtomicException e) {

@@ -6,5 +6,5 @@ void storing_a_metamodel_to_the_filesystem() throws IOException {
 	createOrGetBigraphMetaModel(signature);
 	PureBigraphBuilder<DynamicSignature> bigraphBuilder = pureBuilder(signature);
 	PureBigraph bigraph = bigraphBuilder.create();
-	BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, new FileOutputStream("meta-model.ecore"));
+	BigraphFileModelManagement.Store.asMetaModel(bigraph, new FileOutputStream("meta-model.ecore"));
 }

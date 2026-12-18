@@ -90,8 +90,8 @@ public class RandomBigraphUnitTests {
         PureBigraph right = builder2.create();
 
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) left, new FileOutputStream("src/test/resources/dump/exported-models/random_left_03_before.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) right, new FileOutputStream("src/test/resources/dump/exported-models/random_right_03_before.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) left, new FileOutputStream("src/test/resources/dump/exported-models/random_left_03_before.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) right, new FileOutputStream("src/test/resources/dump/exported-models/random_right_03_before.xmi"));
         PureBigraphComposite<DynamicSignature> comp = new PureBigraphComposite<>(left);
         Assertions.assertThrows(IncompatibleInterfaceException.class, () -> {
             BigraphComposite<DynamicSignature> result = comp.compose(right);

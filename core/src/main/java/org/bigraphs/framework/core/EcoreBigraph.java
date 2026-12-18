@@ -190,7 +190,7 @@ public interface EcoreBigraph<S extends AbstractEcoreSignature<?>>
                 DefaultFileSystemManager manager = MemoryOperations.getInstance().createFileSystemManager();
                 final FileObject fo1 = manager.resolveFile("ram:/instance.xmi");
                 OutputStream outputStream = fo1.getContent().getOutputStream();
-                BigraphFileModelManagement.Store.exportAsInstanceModel(this, outputStream);
+                BigraphFileModelManagement.Store.asInstanceModel(this, outputStream);
                 outputStream.close();
                 return fo1.getContent().getInputStream();
             } catch (Exception e) {

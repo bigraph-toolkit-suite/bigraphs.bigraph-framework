@@ -521,8 +521,8 @@ public class VendingMachineExample extends BaseExampleTestSupport implements Big
             }
         };
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(validReaction, new FileOutputStream(TARGET_DUMP_PATH + "first/model.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(validReaction2, new FileOutputStream(TARGET_DUMP_PATH + "second/model.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(validReaction, new FileOutputStream(TARGET_DUMP_PATH + "first/model.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(validReaction2, new FileOutputStream(TARGET_DUMP_PATH + "second/model.xmi"));
         // Compare state where match could not be applied and the state where it could be applied
         URI uri1 = URI.createFileURI(TARGET_DUMP_PATH + "first/model.xmi");
         URI uri2 = URI.createFileURI(TARGET_DUMP_PATH + "second/model.xmi");

@@ -55,10 +55,10 @@ public class StorageUnitTest {
 
         // (1) Store Signature on Filesystem
         // Console output
-        BigraphFileModelManagement.Store.exportAsInstanceModel(sigOriginal, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(sigOriginal, System.out);
         // File output
-        BigraphFileModelManagement.Store.exportAsInstanceModel(sigOriginal, new FileOutputStream("sigModel.xmi"));
-        BigraphFileModelManagement.Store.exportAsMetaModel(sigOriginal, new FileOutputStream("sigMetaModel.ecore"));
+        BigraphFileModelManagement.Store.asInstanceModel(sigOriginal, new FileOutputStream("sigModel.xmi"));
+        BigraphFileModelManagement.Store.asMetaModel(sigOriginal, new FileOutputStream("sigMetaModel.ecore"));
 
         // (2) Load Signature From Filesystem
         List<EObject> eObjectsSig = BigraphFileModelManagement.Load.signatureInstanceModel(
@@ -78,10 +78,10 @@ public class StorageUnitTest {
         PureBigraph bigOriginal = big();
 
         // (1) Store Bigraph MetaModel on Filesystem
-        BigraphFileModelManagement.Store.exportAsMetaModel(bigOriginal, new FileOutputStream("bigraphMetaModel.ecore"));
+        BigraphFileModelManagement.Store.asMetaModel(bigOriginal, new FileOutputStream("bigraphMetaModel.ecore"));
 
         // (2) Store the concrete Bigraph Instance Model on Filesystem
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigOriginal, new FileOutputStream("model.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(bigOriginal, new FileOutputStream("model.xmi"));
 
         // (3) Load the Bigraph MetaModel from the file system
         EPackage ePackage = BigraphFileModelManagement.Load.bigraphMetaModel("bigraphMetaModel.ecore", false);

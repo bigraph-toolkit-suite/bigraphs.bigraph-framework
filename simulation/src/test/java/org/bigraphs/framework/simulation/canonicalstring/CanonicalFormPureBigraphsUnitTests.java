@@ -583,7 +583,7 @@ public class CanonicalFormPureBigraphsUnitTests extends BaseExampleTestSupport {
                     true,
                     new File(TARGET_DUMP_PATH + "sampleBigraph_canonicalFormTest2.png")
             );
-            BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph2, new FileOutputStream(new File(TARGET_DUMP_PATH + "sampleBigraph_canonicalFormTest1.xmi")));
+            BigraphFileModelManagement.Store.asInstanceModel(bigraph2, new FileOutputStream(new File(TARGET_DUMP_PATH + "sampleBigraph_canonicalFormTest1.xmi")));
 
 
             String bfcs = BigraphCanonicalForm.createInstance().bfcs(bigraph);

@@ -45,10 +45,9 @@ public class JLibBigDecoderUnitTests {
         PureBigraph big_00 = big_00();
 
         Bigraph encoded = encoder.encode(big_00);
-        System.out.println(encoded.toString());
 
         PureBigraph decoded = decoder.decode(encoded);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(decoded, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(decoded, System.out);
 
         BigraphGraphvizExporter.toPNG(big_00,
                 true,
@@ -71,7 +70,7 @@ public class JLibBigDecoderUnitTests {
         System.out.println(encoded.toString());
 
         PureBigraph decoded = decoder.decode(encoded);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(decoded, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(decoded, System.out);
 
         BigraphGraphvizExporter.toPNG(big_02,
                 true,
@@ -90,10 +89,9 @@ public class JLibBigDecoderUnitTests {
 
         PureBigraph big_03 = big_03();
         Bigraph encoded = encoder.encode(big_03);
-        System.out.println(encoded.toString());
 
         PureBigraph decoded = decoder.decode(encoded);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(decoded, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(decoded, System.out);
 
         BigraphGraphvizExporter.toPNG(big_03,
                 true,
@@ -116,8 +114,7 @@ public class JLibBigDecoderUnitTests {
                 .child("Building")
                 .down().child("Room").down().child("Room").down().child("User").up().up()
                 .child("Room").down().child("User");
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     /**
@@ -131,8 +128,7 @@ public class JLibBigDecoderUnitTests {
                 .child("Building")
                 .down().child("Room").down().child("Room").down().site().child("User").site().up().up()
                 .child("Room").down().child("User").site();
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     /**
@@ -150,8 +146,7 @@ public class JLibBigDecoderUnitTests {
                 .child("Printer")
                 .child("Room").linkOuter(door).down().child("Room").down().site().child("User").linkInner(network).site().up().up()
                 .child("Room").linkOuter(door).down().child("User").linkInner(network).site();
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     /**
@@ -170,8 +165,7 @@ public class JLibBigDecoderUnitTests {
                 .child("Room").linkOuter(door).down().child("Room").down().site().child("User").linkInner(tmp).site().up().up()
                 .child("Room").linkOuter(door).down().child("User").linkInner(tmp).site();
         builder.closeInner(tmp);
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     //mit 1 root und 2 Rooms, no links
@@ -180,8 +174,7 @@ public class JLibBigDecoderUnitTests {
         PureBigraphBuilder<DynamicSignature> builder = pureBuilder(signature);
         builder.root().child("Room").down().site()
                 .up().child("Room").down().site();
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     //mit 2 roots, 2 rooms, no links
@@ -190,8 +183,7 @@ public class JLibBigDecoderUnitTests {
         PureBigraphBuilder<DynamicSignature> builder = pureBuilder(signature);
         builder.root().child("Room").down().site();
         builder.root().child("Room").down().site();
-        PureBigraph bigraph = builder.create();
-        return bigraph;
+        return builder.create();
     }
 
     private static DynamicSignature signature00() {

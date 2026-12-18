@@ -62,7 +62,7 @@ public class PersistingBigraphs extends BaseDocumentationGeneratorSupport {
         PureBigraph bigraph = bigraphBuilder.create();
 
         // Export the metamodel
-        BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, new FileOutputStream("meta-model.ecore"));
+        BigraphFileModelManagement.Store.asMetaModel(bigraph, new FileOutputStream("meta-model.ecore"));
         // (1) end
     }
 
@@ -85,7 +85,7 @@ public class PersistingBigraphs extends BaseDocumentationGeneratorSupport {
         PureBigraph bigraph = bigraphBuilder.create();
 
         // Export the metamodel
-        BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, new FileOutputStream(new File("meta-model.ecore")));
+        BigraphFileModelManagement.Store.asMetaModel(bigraph, new FileOutputStream(new File("meta-model.ecore")));
     }
 
     @Override

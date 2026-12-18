@@ -227,10 +227,10 @@ public class ElementaryBigraphUnitTests {
             BigraphComposite<DynamicSignature> a = ops(K_xyz).parallelProduct(id_XY);
 //            BigraphFileModelManagement.exportAsInstanceModel(a.getOuterBigraph(), System.out);
             Bigraph<DynamicSignature> b = a.compose(L_yz).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) b, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) b, System.out);
 
             Bigraph<DynamicSignature> c = ops(K_xyz).nesting(L_yz).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) c, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) c, System.out);
 
             assertEquals(3, c.getOuterNames().size());
             assertEquals(3, b.getOuterNames().size());
@@ -275,8 +275,8 @@ public class ElementaryBigraphUnitTests {
 
         assertAll(() -> {
             Bigraph<DynamicSignature> r = ops(x).compose(K_x).getOuterBigraph();
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) K_x, System.out);
-            BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph) r, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) K_x, System.out);
+            BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph) r, System.out);
         });
 
     }
@@ -417,7 +417,7 @@ public class ElementaryBigraphUnitTests {
                     x.getInnerNames().stream().map(BigraphEntity.InnerName::getName).findFirst().get());
             assertEquals(composed.getInnerNames().stream().map(BigraphEntity.InnerName::getName).findFirst().get(),
                     "x");
-            BigraphFileModelManagement.Store.exportAsInstanceModel((PureBigraph) composed, new FileOutputStream("src/test/resources/dump/exported-models/composedcomposed.xmi"));
+            BigraphFileModelManagement.Store.asInstanceModel((PureBigraph) composed, new FileOutputStream("src/test/resources/dump/exported-models/composedcomposed.xmi"));
         });
 
         assertAll(() -> {

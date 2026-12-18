@@ -56,7 +56,7 @@ public class RandomBigraphStatisticalMeasurements {
         DynamicSignature exampleSignature = createExampleSignature();
         PureBigraph generated = new PureBigraphGenerator(exampleSignature).generate(1, 20, 1.0f);
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(generated, new FileOutputStream(new File("src/test/resources/dump/exported-models/randomly-generated.xmi")));
+        BigraphFileModelManagement.Store.asInstanceModel(generated, new FileOutputStream(new File("src/test/resources/dump/exported-models/randomly-generated.xmi")));
 
         //the richer get more rich... theorem proven
         for (BigraphEntity.RootEntity each : generated.getRoots()) {

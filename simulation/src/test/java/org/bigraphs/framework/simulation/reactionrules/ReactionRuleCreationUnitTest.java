@@ -59,8 +59,8 @@ public class ReactionRuleCreationUnitTest {
 
         PureBigraph redex = builderRedex.create();
         PureBigraph reactum = builderReactum.create();
-        BigraphFileModelManagement.Store.exportAsInstanceModel(redex, System.out);
-        BigraphFileModelManagement.Store.exportAsInstanceModel(reactum, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(redex, System.out);
+        BigraphFileModelManagement.Store.asInstanceModel(reactum, System.out);
         ParametricReactionRule<PureBigraph> pureBigraphParametricReactionRule = new ParametricReactionRule<>(redex, reactum);
         AbstractReactionRule.ReactiveSystemBoundReactionRule<PureBigraph> rrBounded = pureBigraphParametricReactionRule.withReactiveSystem(reactiveSystem);
         Assertions.assertTrue(rrBounded.isRedexSimple());

@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.bigraphs.framework.converter.PureReactiveSystemStub;
 import org.bigraphs.framework.core.BigraphFileModelManagement;
 import org.bigraphs.framework.core.exceptions.InvalidReactionRuleException;
@@ -54,7 +53,7 @@ public class PrintingBigraphExampleTest {
         assertEquals(5, signature.getControls().size());
         List<String> requiredControlLabels = Arrays.asList("Job", "Spool", "Printer", "User", "Room");
         assertTrue(
-                signature.getControls().stream().map(x -> x.getNamedType().stringValue()).collect(Collectors.toList())
+                signature.getControls().stream().map(x -> x.getNamedType().stringValue()).toList()
                         .containsAll(requiredControlLabels)
         );
     }
@@ -70,7 +69,7 @@ public class PrintingBigraphExampleTest {
         PureBigraph complexBigraph = bxl.importObject();
         BigraphGraphvizExporter.toPNG(complexBigraph, true, (new File(DUMP_TARGET + "complexBigraph.png")));
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(complexBigraph, new FileOutputStream(DUMP_TARGET + "complexBigraph.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(complexBigraph, new FileOutputStream(DUMP_TARGET + "complexBigraph.xmi"));
     }
 
     @Test
@@ -89,8 +88,8 @@ public class PrintingBigraphExampleTest {
         ParametricReactionRule<PureBigraph> finishJob = rxl.importObject();
         BigraphGraphvizExporter.toPNG(finishJob.getRedex(), true, (new File(DUMP_TARGET + "job-to-printer-redex.png")));
         BigraphGraphvizExporter.toPNG(finishJob.getReactum(), true, (new File(DUMP_TARGET + "job-to-printer-reactum.png")));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(finishJob.getRedex(), new FileOutputStream(DUMP_TARGET + "job-to-printer-redex.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(finishJob.getReactum(), new FileOutputStream(DUMP_TARGET + "job-to-printer-reactum.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(finishJob.getRedex(), new FileOutputStream(DUMP_TARGET + "job-to-printer-redex.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(finishJob.getReactum(), new FileOutputStream(DUMP_TARGET + "job-to-printer-reactum.xmi"));
     }
 
     @Test
@@ -100,8 +99,8 @@ public class PrintingBigraphExampleTest {
         ParametricReactionRule<PureBigraph> moveRoom = rxl.importObject();
         BigraphGraphvizExporter.toPNG(moveRoom.getRedex(), true, (new File(DUMP_TARGET + "move-room-redex.png")));
         BigraphGraphvizExporter.toPNG(moveRoom.getReactum(), true, (new File(DUMP_TARGET + "move-room-reactum.png")));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(moveRoom.getRedex(), new FileOutputStream(DUMP_TARGET + "move-room-redex.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(moveRoom.getReactum(), new FileOutputStream(DUMP_TARGET + "move-room-reactum.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(moveRoom.getRedex(), new FileOutputStream(DUMP_TARGET + "move-room-redex.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(moveRoom.getReactum(), new FileOutputStream(DUMP_TARGET + "move-room-reactum.xmi"));
     }
 
     @Test
@@ -111,8 +110,8 @@ public class PrintingBigraphExampleTest {
         ParametricReactionRule<PureBigraph> submitJob = rxl.importObject();
         BigraphGraphvizExporter.toPNG(submitJob.getRedex(), true, (new File(DUMP_TARGET + "submit-job-redex.png")));
         BigraphGraphvizExporter.toPNG(submitJob.getReactum(), true, (new File(DUMP_TARGET + "submit-job-reactum.png")));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(submitJob.getRedex(), new FileOutputStream(DUMP_TARGET + "submit-job-redex.xmi"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(submitJob.getReactum(), new FileOutputStream(DUMP_TARGET + "submit-job-reactum.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(submitJob.getRedex(), new FileOutputStream(DUMP_TARGET + "submit-job-redex.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(submitJob.getReactum(), new FileOutputStream(DUMP_TARGET + "submit-job-reactum.xmi"));
     }
 
     @Test

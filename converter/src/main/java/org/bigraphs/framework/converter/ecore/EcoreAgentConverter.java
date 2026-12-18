@@ -66,11 +66,11 @@ public class EcoreAgentConverter implements BigraphPrettyPrinter<PureBigraph> {
     public void toOutputStream(PureBigraph bigraph, OutputStream outputStream) throws IOException {
         switch (exportFormat) {
             case ECORE:
-                BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, outputStream);
+                BigraphFileModelManagement.Store.asMetaModel(bigraph, outputStream);
                 break;
             case XMI:
             default:
-                BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, outputStream);
+                BigraphFileModelManagement.Store.asInstanceModel(bigraph, outputStream);
                 break;
         }
     }

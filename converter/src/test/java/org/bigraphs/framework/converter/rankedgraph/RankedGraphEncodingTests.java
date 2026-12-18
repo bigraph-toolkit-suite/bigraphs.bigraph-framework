@@ -134,27 +134,22 @@ public class RankedGraphEncodingTests {
         graphAdapter.setCellStyle("strokeWidth=0;fillColor=none;strokeColor=none", filteredRoots);
         graphAdapter.setCellStyle("strokeWidth=0;fillColor=none;strokeColor=none", filteredVariables);
 
-
         graphAdapter.setCellStyle("dashed=1;strokeColor=black", filteredEdgesForInterface);
         graphAdapter.setCellStyle("strokeColor=green", filteredEdgesForNodes);
         graphAdapter.setCellStyle("strokeColor=black", filteredEdgesForNodes2Node);
 
-//        graphAdapter.moveCells(filteredVariables, 0, doubleSummaryStatistics2.getMax(), false);
         graphAdapter.alignCells("bottom", filteredVariables);
         graphAdapter.alignCells("top", filteredRoots);
-//        graphAdapter.
         DoubleSummaryStatistics rootInterfacePositionEstimate = Arrays.stream(filteredRoots)
                 .mapToDouble(x -> graphAdapter.getBoundingBox(x).getX()).summaryStatistics();
         double newPosRoot = rootInterfacePositionEstimate.getAverage() - averagePosition.getAverage() * averageHeight.getAverage();
         graphAdapter.moveCells(filteredRoots, 0, newPosRoot * 2, false);
-//        graphAdapter.getM
         graphAdapter.getModel().endUpdate();
 
 
         BufferedImage image =
                 mxCellRenderer.createBufferedImage(graphAdapter, null, 2, Color.WHITE, true, null);
         File imgFile = new File(TARGET_TEST_PATH + "graph.png");
-//        imgFile.createNewFile();
         ImageIO.write(image, "PNG", imgFile);
 
         assertTrue(imgFile.exists());
@@ -202,7 +197,7 @@ public class RankedGraphEncodingTests {
 
         PureBigraph bigraph = builder.create();
 
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, new FileOutputStream(TARGET_TEST_PATH + "test_instance-model.xmi"));
+        BigraphFileModelManagement.Store.asInstanceModel(bigraph, new FileOutputStream(TARGET_TEST_PATH + "test_instance-model.xmi"));
 
         return bigraph;
     }

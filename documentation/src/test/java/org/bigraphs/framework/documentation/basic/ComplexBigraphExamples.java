@@ -66,7 +66,7 @@ public class ComplexBigraphExamples extends BaseDocumentationGeneratorSupport {
         );
 
         PureBigraph bigraph = bigraphBuilder.create();
-        BigraphFileModelManagement.Store.exportAsMetaModel(
+        BigraphFileModelManagement.Store.asMetaModel(
                 bigraph,
                 new FileOutputStream(TARGET_TEST_PATH + "my-meta-model.ecore")
         );

@@ -345,7 +345,7 @@ public abstract class BigraphModelChecker<B extends Bigraph<? extends Signature<
                     }
 
                     if (opts.isXMIEnabled()) {
-                        BigraphFileModelManagement.Store.exportAsInstanceModel((EcoreBigraph<?>) bigraph, new FileOutputStream(
+                        BigraphFileModelManagement.Store.asInstanceModel((EcoreBigraph<?>) bigraph, new FileOutputStream(
                                 Paths.get(opts.getOutputStatesFolder().toString(), label) + ".xmi"));
                         logger.debug("Exporting state as xmi {}", label);
                     }
