@@ -118,14 +118,14 @@ link them through an inner name, and
 after, close the link to automatically transform it to an edge:
 ```java
 // First, create an inner name
-BigraphEntity.InnerName tmp_link = builder.createInnerName("link");
+BigraphEntity.InnerName tmp_link = builder.createInner("link");
 
 // Create two nodes within different hierarchies
 builder.root().child("Printer").linkInner(tmp_link);
 builder.root().child("Computer").linkInner(tmp_link);
 
 // Finally, close the inner name. This will leave the edge intact.
-builder.closeInnerName(tmp_link);
+builder.closeInner(tmp_link);
 ```
 
 #### Exporting the Ecore metamodel and instance model
