@@ -146,7 +146,7 @@ $ nvm install 20.18.1                                   # install node version 2
 $ nvm use 20.18.1                                       # switch to this node version (needed for docusaurus)
 $ npm --prefix ./documentation/v2-docusaurus/ install   # install npm dependencies first
 $ mvn -f documentation/pom.xml install -Pdistribute     # code sample generation and building the static site
-$ npm run start
+$ cd ./documentation/v2-docusaurus/ && npm run start
 ```
 
 The generated user manual is available from `documentation/v2-docusaurus/build/`.

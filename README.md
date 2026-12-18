@@ -97,7 +97,7 @@ BigraphComposite composite = ops(bigraph2).compose(bigraph1);
 
 ### Other APIs
 
-#### **Bigraph Builder: Connecting nodes by links**
+#### Bigraph Builder: Connecting nodes by links
 
 The bigraph builder provides more utility methods helping to build more
 complex structures easily.
@@ -128,20 +128,32 @@ builder.root().child("Computer").linkInner(tmp_link);
 builder.closeInnerName(tmp_link);
 ```
 
-#### **Exporting the Ecore metamodel and instance model**
+#### Exporting the Ecore metamodel and instance model
 
 ```java
 PureBigraph bigraph = ...;
-// Writes a bigraph to the filesystem
-        BigraphFileModelManagement.Store.exportAsMetaModel(bigraph, new FileOutputStream("./meta-model.ecore"));
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, new FileOutputStream("./instance-model.xmi"));
-// prints bigraph on the console
-        BigraphFileModelManagement.Store.exportAsInstanceModel(bigraph, System.out);
+// Write the metamodel and instance model to the filesystem
+BigraphFileModelManagement.Store.asMetaModel(bigraph, new FileOutputStream("./meta-model.ecore"));
+BigraphFileModelManagement.Store.asInstanceModel(bigraph, new FileOutputStream("./instance-model.xmi"));
+
+// Print the instance model to the console
+BigraphFileModelManagement.Store.asInstanceModel(bigraph, System.out);
+
+// For in-memory transportation 
+ByteArrayOutputStream output = new ByteArrayOutputStream();
+BigraphFileModelManagement.Store.asInstanceModel(bigraph, output);
+byte[] xmiBytes = output.toByteArray();
+
+// Load the serialized XMI directly from memory
+List<EObject> loadedContents =
+        BigraphFileModelManagement.Load.bigraphInstanceModel(
+                bigraph.getMetaModel(),
+                new ByteArrayInputStream(xmiBytes));
 ```
 
-See the reference and documentation for a more comprehensive overview.
+Refer to the [documentation](http://localhost:3000/software/bigraph-framework/docs/persistence/persistence-2) for a more comprehensive overview.
 
-#### **Bigraph Composition**
+#### Bigraph Composition
 
 To get the composition and tensor product of two bigraphs:
 ```java
