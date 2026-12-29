@@ -634,8 +634,44 @@ public class PureBigraphBuilder<S extends AbstractEcoreSignature<? extends Contr
         }
 
 
-        public final Hierarchy connectByEdge(final Hierarchy... hierarchies) {
-            throw new RuntimeException("not implemented yet");
+        private boolean belongsTo(PureBigraphBuilder<?> builder) {
+            return PureBigraphBuilder.this == builder;
+        }
+
+        /**
+         * Adds existing hierarchies as children and connects their top nodes with one edge.
+         * A hierarchy that already has a parent keeps its place and is only connected.
+         *
+         * @param hierarchies hierarchies created by this builder
+         * @return the current hierarchy
+         * @throws ControlIsAtomicException if the call would add children to an atomic node
+         * @throws InvalidArityOfControlException if a top node has no free port
+         */
+        @SafeVarargs
+        public final Hierarchy connectByEdge(final Hierarchy... hierarchies) throws InvalidArityOfControlException {
+            Set<BigraphEntity.NodeEntity<?>> nodes = new LinkedHashSet<>();
+            for (Hierarchy hierarchy : hierarchies) {
+                if (!hierarchy.belongsTo(PureBigraphBuilder.this) ||
+                        !(hierarchy.parent instanceof BigraphEntity.NodeEntity<?> node) ||
+                        !checkSameSignature(node.getControl())) {
+                    return this;
+                }
+                nodes.add(node);
+            }
+
+            // Names can be changed or repeated, so ask the model which nodes have no parent yet
+            List<BigraphEntity.NodeEntity<?>> unattached = nodes.stream()
+                    .filter(node -> node.getInstance().eGet(availableReferences.get(BigraphMetaModelConstants.REFERENCE_PARENT)) == null)
+                    .toList();
+            if (!unattached.isEmpty()) {
+                assertControlIsNonAtomic(getParent());
+            }
+            PureBigraphBuilder.this.connectByEdge(nodes.toArray(BigraphEntity.NodeEntity<?>[]::new));
+            for (BigraphEntity.NodeEntity<?> node : unattached) {
+                addChildToParent(node);
+                updateLastCreatedNode(node);
+            }
+            return this;
         }
 
         /**

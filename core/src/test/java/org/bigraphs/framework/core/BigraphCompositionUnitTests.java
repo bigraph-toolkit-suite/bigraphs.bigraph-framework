@@ -111,6 +111,73 @@ public class BigraphCompositionUnitTests {
     }
 
     @Test
+    void connectByEdgePreservesHierarchyChildren() throws InvalidArityOfControlException {
+        DynamicSignature sig = pureSignatureBuilder().add("Room", 1).add("Printer", 0).create();
+        PureBigraphBuilder<DynamicSignature> builder = pureBuilder(sig);
+        PureBigraphBuilder<DynamicSignature>.Hierarchy left = builder.hierarchy("Room").child("Printer");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy right = builder.hierarchy("Room");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy root = builder.root();
+
+        assertSame(root, root.connectByEdge(left, right));
+        assertSame(right.getParent(), root.getLastCreatedNode());
+        PureBigraph bigraph = builder.create();
+
+        assertEquals(List.of(left.getParent(), right.getParent()), bigraph.getChildrenOf(root.getParent()));
+        assertEquals(List.of(left.getLastCreatedNode()), bigraph.getChildrenOf(left.getParent()));
+        assertEquals(1, bigraph.getEdges().size());
+        BigraphEntity.Edge edge = bigraph.getEdges().get(0);
+        assertEquals(2, bigraph.getPointsFromLink(edge).size());
+        assertEquals(edge, bigraph.getLinkOfPoint(bigraph.getPorts(left.getParent()).get(0)));
+        assertEquals(edge, bigraph.getLinkOfPoint(bigraph.getPorts(right.getParent()).get(0)));
+    }
+
+    @Test
+    void connectByEdgeRejectsChildrenOfAtomicParentBeforeCreatingEdge() {
+        DynamicSignature sig = pureSignatureBuilder().add("User", 1, ControlStatus.ATOMIC).add("Room", 1).create();
+        PureBigraphBuilder<DynamicSignature> builder = pureBuilder(sig);
+        PureBigraphBuilder<DynamicSignature>.Hierarchy user = builder.hierarchy("User");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy left = builder.hierarchy("Room");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy right = builder.hierarchy("Room");
+
+        assertThrows(ControlIsAtomicException.class, () -> user.connectByEdge(left, right));
+        assertTrue(user.nodes().isEmpty());
+        assertTrue(builder.create().getEdges().isEmpty());
+    }
+
+    @Test
+    void connectByEdgeRejectsInvalidArityBeforeAddingHierarchies() {
+        DynamicSignature sig = pureSignatureBuilder().add("Room", 1).add("Printer", 0).create();
+        PureBigraphBuilder<DynamicSignature> builder = pureBuilder(sig);
+        PureBigraphBuilder<DynamicSignature>.Hierarchy room = builder.hierarchy("Room");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy printer = builder.hierarchy("Printer");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy root = builder.root();
+
+        assertThrows(InvalidArityOfControlException.class, () -> root.connectByEdge(room, printer));
+        assertTrue(root.nodes().isEmpty());
+        PureBigraph bigraph = builder.create();
+        assertTrue(bigraph.getEdges().isEmpty());
+        assertTrue(bigraph.getPorts(room.getParent()).isEmpty());
+    }
+
+    @Test
+    void connectByEdgeKeepsRenamedHierarchyWhereItIs() throws InvalidArityOfControlException {
+        DynamicSignature sig = pureSignatureBuilder().add("Room", 1).create();
+        PureBigraphBuilder<DynamicSignature> builder = pureBuilder(sig);
+        PureBigraphBuilder<DynamicSignature>.Hierarchy attached = builder.hierarchy("Room");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy added = builder.hierarchy("Room");
+        PureBigraphBuilder<DynamicSignature>.Hierarchy first = builder.root().child(attached);
+        PureBigraphBuilder<DynamicSignature>.Hierarchy second = builder.root();
+        ((BigraphEntity.NodeEntity<?>) attached.getParent()).setName("Kitchen");
+
+        second.connectByEdge(attached, added);
+        PureBigraph bigraph = builder.create();
+
+        assertEquals(List.of(attached.getParent()), bigraph.getChildrenOf(first.getParent()));
+        assertEquals(List.of(added.getParent()), bigraph.getChildrenOf(second.getParent()));
+        assertEquals(2, bigraph.getPointsFromLink(bigraph.getEdges().get(0)).size());
+    }
+
+    @Test
     void test_04() {
         DynamicSignature sig = pureSignatureBuilder()
                 .add("K", 1, ControlStatus.ATOMIC)
